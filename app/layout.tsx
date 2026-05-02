@@ -1,0 +1,96 @@
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono, JetBrains_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { ThemeProvider } from '@/components/theme-provider';
+import './globals.css';
+
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains-mono',
+});
+
+const title = 'Damian Demasi | Frontend engineer & AI systems builder';
+
+export const metadata: Metadata = {
+  title: {
+    default: title,
+    template: '%s | Damian Demasi',
+  },
+  description:
+    'Frontend engineer and AI systems builder based in Adelaide, Australia. Building modern web applications and intelligent AI solutions.',
+  keywords: [
+    'Frontend engineer',
+    'AI systems builder',
+    'React',
+    'Next.js',
+    'TypeScript',
+    'Claude Code',
+    'AI',
+    'Web Development',
+  ],
+  authors: [{ name: 'Damian Demasi' }],
+  creator: 'Damian Demasi',
+  openGraph: {
+    type: 'website',
+    locale: 'en_AU',
+    siteName: 'Damian Demasi',
+    title,
+    description:
+      'Frontend engineer and AI systems builder based in Adelaide, Australia.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description:
+      'Frontend engineer and AI systems builder based in Adelaide, Australia.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d0d0d' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang='en'
+      suppressHydrationWarning
+      data-scroll-behavior='smooth'
+      className={`${geistSans.variable} ${geistMono.variable} ${jetBrainsMono.variable}`}>
+      <body className='font-sans antialiased bg-background'>
+        <ThemeProvider
+          attribute='class'
+          defaultTheme='dark'
+          enableSystem
+          disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  );
+}
