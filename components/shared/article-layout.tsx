@@ -60,7 +60,7 @@ export function ArticleLayout({
           const tocBottom = tocEl ? tocEl.getBoundingClientRect().bottom : 112;
           scrollOffset = tocBottom + (hasTopics ? 150 : 16);
         } else {
-          scrollOffset = 140;
+          scrollOffset = 220;
         }
 
         const targetTop = target.getBoundingClientRect().top + window.scrollY;
