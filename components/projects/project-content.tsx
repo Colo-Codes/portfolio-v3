@@ -87,6 +87,11 @@ export function ProjectContent({
                   View Live
                 </CTAButton>
               )}
+              {project.repoUrl && (
+                <CTAButton href={project.repoUrl} external accent='secondary'>
+                  View Repository
+                </CTAButton>
+              )}
               {project.githubUrl && (
                 <CTALink
                   href={project.githubUrl}

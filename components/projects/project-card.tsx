@@ -31,6 +31,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <ExternalLink className='h-5 w-5' />
             </a>
           )}
+          {project.repoUrl && (
+            <a
+              href={project.repoUrl}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='p-3 rounded-full bg-white text-black hover:bg-primary hover:text-primary-foreground transition-colors'
+              aria-label={`View ${project.title} repository`}>
+              <GitFork className='h-5 w-5' />
+            </a>
+          )}
           {project.githubUrl && (
             <a
               href={project.githubUrl}
