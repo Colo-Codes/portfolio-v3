@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Suspense } from 'react';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { BlogList } from '@/components/blog/blog-list';
@@ -23,7 +24,9 @@ export default function BlogPage() {
           <div className='absolute -top-[15%] -left-[10%] w-[55%] h-[60%] rounded-full bg-cyan blur-[160px] opacity-[0.04]' />
           <div className='absolute top-[30%] -right-[5%] w-[40%] h-[50%] rounded-full bg-magenta blur-[140px] opacity-[0.03]' />
         </div>
-        <BlogList posts={posts} />
+        <Suspense>
+          <BlogList posts={posts} />
+        </Suspense>
       </main>
       <Footer />
     </>
