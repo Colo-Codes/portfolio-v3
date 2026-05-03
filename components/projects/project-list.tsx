@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FeaturedEntryCard } from '@/components/shared/featured-entry-card';
@@ -56,7 +57,9 @@ export function ProjectList({ projects: allProjects }: ProjectListProps) {
   );
   const pageFromUrl = Number(searchParams.get('page'));
   const currentPage =
-    Number.isInteger(pageFromUrl) && pageFromUrl >= 1 && pageFromUrl <= totalPages
+    Number.isInteger(pageFromUrl) &&
+    pageFromUrl >= 1 &&
+    pageFromUrl <= totalPages
       ? pageFromUrl
       : 1;
   const startIndex = (currentPage - 1) * PROJECTS_PER_PAGE;
@@ -184,7 +187,7 @@ export function ProjectList({ projects: allProjects }: ProjectListProps) {
 
               <div className='relative grid lg:grid-cols-12 gap-6 py-10 border-b border-border transition-colors group-hover:bg-muted/20 -mx-6 px-6 lg:-mx-12 lg:px-12 pointer-events-none'>
                 {/* Number & Year */}
-                <div className='lg:col-span-2 flex lg:flex-col gap-4 lg:gap-2'>
+                <div className='lg:col-span-1 flex lg:flex-col gap-4 lg:gap-2'>
                   <span className='font-mono text-sm text-muted-foreground'>
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -193,8 +196,21 @@ export function ProjectList({ projects: allProjects }: ProjectListProps) {
                   </span>
                 </div>
 
+                {/* Thumbnail */}
+                <div className='hidden lg:block lg:col-span-2'>
+                  <div className='relative aspect-video overflow-hidden border border-border'>
+                    <Image
+                      src={project.coverImage}
+                      alt={project.title}
+                      fill
+                      className='object-cover transition-transform duration-500 group-hover:scale-105'
+                      sizes='(min-width: 1024px) 16vw, 0px'
+                    />
+                  </div>
+                </div>
+
                 {/* Title & Description */}
-                <div className='lg:col-span-5'>
+                <div className='lg:col-span-4'>
                   <h3 className='font-serif headline text-2xl font-semibold mb-3 group-hover:text-secondary transition-colors'>
                     {project.title}
                   </h3>
