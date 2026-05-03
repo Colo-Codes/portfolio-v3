@@ -11,10 +11,12 @@ export interface Project {
   body: string;
   coverImage: string;
   liveUrl?: string;
+  repoUrl?: string;
   githubUrl?: string;
   categories: string[];
   techStack: string[];
   featured?: boolean;
+  order?: number;
   keyTakeaways: string[];
 }
 
@@ -45,10 +47,12 @@ function readProject(slug: string): Project | undefined {
     body: content,
     coverImage: `/content/projects/${slug}/${data.coverImage}`,
     liveUrl: data.liveUrl,
+    repoUrl: data.repoUrl,
     githubUrl: data.githubUrl,
     categories,
     techStack: data.techStack ?? [],
     featured: data.featured,
+    order: data.order,
     keyTakeaways: data.keyTakeaways ?? [],
   };
 }
@@ -62,7 +66,8 @@ export function getAllProjects(): Project[] {
     .readdirSync(contentDir, { withFileTypes: true })
     .filter(d => d.isDirectory())
     .map(d => readProject(d.name))
-    .filter((p): p is Project => p !== undefined);
+    .filter((p): p is Project => p !== undefined)
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
 }
 
 export function getFeaturedProjects(): Project[] {
