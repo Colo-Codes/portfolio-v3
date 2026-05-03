@@ -76,9 +76,9 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 developer workflows, and create AI agent systems, including a
                 custom{' '}
                 <CTALink
-                  href='/projects/ai-harness'
+                  href='/projects/claude-code-toolchain'
                   className='text-lg text-primary hover:text-primary/80 transition-colors'>
-                  Claude Code-style agent harness
+                  Claude Code toolchain
                 </CTALink>
                 .
               </motion.p>
@@ -142,7 +142,7 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className='flex flex-col divide-y divide-border border-y border-border my-10 [@media(min-width:1024px)_and_(max-height:900px)]:hidden'>
+                className='flex flex-col divide-y divide-border border-y border-border my-10 [@media(min-width:1024px)_and_(max-height:1100px)]:hidden'>
                 {/* Latest blog post */}
                 {latestPost && (
                   <Link
