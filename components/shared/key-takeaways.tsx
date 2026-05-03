@@ -1,5 +1,6 @@
 'use client';
 
+import { Fragment } from 'react';
 import { motion } from 'framer-motion';
 import type { Accent } from './accent';
 import { accent as accentClasses } from './accent';
@@ -8,6 +9,27 @@ interface KeyTakeawaysProps {
   items: string[];
   accent: Accent;
 }
+
+const INLINE_TOKEN_RE = /(`[^`]+`|\*\*[^*]+\*\*)/g;
+
+const renderInlineMarkdown = (text: string, codeTextClass: string) => {
+  const parts = text.split(INLINE_TOKEN_RE);
+  return parts.map((part, i) => {
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code
+          key={i}
+          className={`px-2 py-1 bg-muted text-sm font-mono ${codeTextClass}`}>
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+};
 
 export function KeyTakeaways({ items, accent }: KeyTakeawaysProps) {
   if (!items?.length) return null;
@@ -33,7 +55,9 @@ export function KeyTakeaways({ items, accent }: KeyTakeawaysProps) {
               className={`flex-shrink-0 font-serif text-4xl font-light ${a.textSoft}`}>
               {String(i + 1).padStart(2, '0')}
             </span>
-            <p className='text-lg leading-relaxed'>{item}</p>
+            <p className='text-lg leading-relaxed'>
+              {renderInlineMarkdown(item, a.text)}
+            </p>
           </motion.div>
         ))}
       </div>
