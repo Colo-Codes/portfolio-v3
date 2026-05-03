@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { TagButton } from './tag';
 
 type FilterBarVariant = 'primary' | 'secondary';
 
@@ -65,26 +64,8 @@ export function SectionFilterBar<T extends string>({
         </span>
       </div>
 
-      {/* Desktop: tag buttons */}
-      <div className='hidden sm:flex items-center gap-2 overflow-x-auto'>
-        {options.map(option => {
-          const isSelected = selected === option;
-
-          return (
-            <TagButton
-              key={option}
-              onClick={() => onSelect(option)}
-              variant={variant}
-              fill='tinted'
-              aria-pressed={isSelected}>
-              {option}
-            </TagButton>
-          );
-        })}
-      </div>
-
-      {/* Mobile: dropdown */}
-      <div ref={containerRef} className='relative sm:hidden'>
+      {/* Category dropdown */}
+      <div ref={containerRef} className='relative'>
         <button
           type='button'
           onClick={() => setOpen(o => !o)}
@@ -108,7 +89,7 @@ export function SectionFilterBar<T extends string>({
         {open && (
           <ul
             role='listbox'
-            className='absolute right-0 top-full mt-2 z-50 min-w-[12rem] max-h-[60vh] overflow-y-auto bg-background border border-border shadow-lg py-1'>
+            className='absolute right-0 top-full mt-2 z-50 min-w-48 max-h-[60vh] overflow-y-auto bg-background border border-border shadow-lg py-1'>
             {options.map(option => {
               const isSelected = selected === option;
               return (
