@@ -26,7 +26,7 @@ export function ProjectContent({
 }: ProjectContentProps) {
   return (
     <article className='relative'>
-      <div className='relative w-full h-[40vh] md:h-[50vh] mt-20'>
+      <div className='relative w-full h-[40vh] md:h-[50vh] mt-16 lg:mt-20'>
         <Image
           src={project.coverImage}
           alt={project.title}
