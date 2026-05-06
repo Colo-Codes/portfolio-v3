@@ -9,7 +9,7 @@ techStack:
   ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Zod', 'Vercel', 'AI']
 liveUrl: 'https://12weekgoals.co/'
 featured: true
-order: 2
+order: 3
 keyTakeaways:
   - 'AI can dramatically accelerate development, but it works best with clear direction, strong constraints, and human judgement.'
   - 'TypeScript, Zod, and clear data models are especially useful when working with AI-assisted development because they reduce ambiguity.'
