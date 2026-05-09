@@ -4,6 +4,7 @@ import { CTALabel } from '@/components/shared/cta-link';
 import { FilterTagLink } from '@/components/shared/filter-tag-link';
 import { getBlogFilterHref } from '@/lib/filter-links';
 import { type Post } from '@/lib/data/posts';
+import { umamiTrackProps } from '@/lib/analytics';
 
 interface PostCardProps {
   post: Post;
@@ -11,9 +12,17 @@ interface PostCardProps {
 }
 
 export function PostCard({ post, featured = false }: PostCardProps) {
+  const trackingProps = umamiTrackProps('post-click', {
+    slug: post.slug,
+    featured: featured ? 'true' : 'false',
+  });
+
   if (featured) {
     return (
-      <Link href={`/blog/${post.slug}`} className='block group'>
+      <Link
+        href={`/blog/${post.slug}`}
+        className='block group'
+        {...trackingProps}>
         <article className='relative grid lg:grid-cols-2 gap-8 p-8 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all overflow-hidden'>
           {/* Background gradient */}
           <div className='absolute inset-0 bg-gradient-to-br from-cyan-glow/50 to-magenta-glow/50 opacity-0 group-hover:opacity-100 transition-opacity' />
@@ -68,7 +77,10 @@ export function PostCard({ post, featured = false }: PostCardProps) {
   }
 
   return (
-    <Link href={`/blog/${post.slug}`} className='block group h-full'>
+    <Link
+      href={`/blog/${post.slug}`}
+      className='block group h-full'
+      {...trackingProps}>
       <article className='h-full flex flex-col p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all'>
         {/* Image placeholder */}
         <div className='aspect-video rounded-lg overflow-hidden bg-muted mb-4'>

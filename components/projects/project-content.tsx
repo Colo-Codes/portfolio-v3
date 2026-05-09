@@ -83,12 +83,22 @@ export function ProjectContent({
 
             <div className='flex flex-wrap items-center gap-x-8 gap-y-4 pt-8 border-t border-border'>
               {project.liveUrl && (
-                <CTAButton href={project.liveUrl} external accent='secondary'>
+                <CTAButton
+                  href={project.liveUrl}
+                  external
+                  accent='secondary'
+                  trackEvent='project-live-click'
+                  trackData={{ slug: project.slug, location: 'detail' }}>
                   View Live
                 </CTAButton>
               )}
               {project.repoUrl && (
-                <CTAButton href={project.repoUrl} external accent='secondary'>
+                <CTAButton
+                  href={project.repoUrl}
+                  external
+                  accent='secondary'
+                  trackEvent='project-repo-click'
+                  trackData={{ slug: project.slug, location: 'detail' }}>
                   View Repository
                 </CTAButton>
               )}
@@ -97,7 +107,9 @@ export function ProjectContent({
                   href={project.githubUrl}
                   external
                   accent='secondary'
-                  leadingIcon={<GithubIcon className='h-4 w-4' />}>
+                  leadingIcon={<GithubIcon className='h-4 w-4' />}
+                  trackEvent='project-github-click'
+                  trackData={{ slug: project.slug, location: 'detail' }}>
                   Source Code
                 </CTALink>
               )}

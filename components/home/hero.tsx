@@ -7,6 +7,7 @@ import { ArrowUpRight, ArrowDown, Mail, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/shared/brand-icons';
 import { CTAButton } from '@/components/shared/cta-button';
 import { CTALink } from '@/components/shared/cta-link';
+import { umamiTrackProps } from '@/lib/analytics';
 import { type Post } from '@/lib/data/posts';
 import { type Project } from '@/lib/data/projects';
 import { heroStats } from '@/lib/data/stats';
@@ -89,11 +90,21 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className='flex flex-wrap items-center gap-x-8 gap-y-4 pt-2'>
-                <CTAButton href='#contact'>Get in touch</CTAButton>
+                <CTAButton
+                  href='#contact'
+                  trackEvent='hero-contact-click'>
+                  Get in touch
+                </CTAButton>
 
                 <div className='flex items-center gap-6'>
-                  <CTALink href='/projects'>View my projects</CTALink>
-                  <CTALink href='/blog'>Read my blog</CTALink>
+                  <CTALink
+                    href='/projects'
+                    trackEvent='hero-projects-click'>
+                    View my projects
+                  </CTALink>
+                  <CTALink href='/blog' trackEvent='hero-blog-click'>
+                    Read my blog
+                  </CTALink>
                 </div>
               </motion.div>
             </div>
@@ -129,7 +140,11 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                       href='https://www.aligent.com.au/'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='text-primary hover:text-primary/80 transition-colors'>
+                      className='text-primary hover:text-primary/80 transition-colors'
+                      {...umamiTrackProps('outbound-link', {
+                        url: 'https://www.aligent.com.au/',
+                        location: 'hero-employer',
+                      })}>
                       Aligent
                     </a>{' '}
                     as a Software Engineer
@@ -147,7 +162,11 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 {latestPost && (
                   <Link
                     href={`/blog/${latestPost.slug}`}
-                    className='group flex items-start gap-4 py-4 hover:bg-muted/40 transition-colors px-1 -mx-1'>
+                    className='group flex items-start gap-4 py-4 hover:bg-muted/40 transition-colors px-1 -mx-1'
+                    {...umamiTrackProps('post-click', {
+                      slug: latestPost.slug,
+                      location: 'hero-latest',
+                    })}>
                     <span className='flex-shrink-0 text-xs uppercase tracking-wider text-muted-foreground font-mono pt-0.5 w-20'>
                       Latest
                       <br />
@@ -169,7 +188,11 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 {latestProject && (
                   <Link
                     href={`/projects/${latestProject.slug}`}
-                    className='group flex items-start gap-4 py-4 hover:bg-muted/40 transition-colors px-1 -mx-1'>
+                    className='group flex items-start gap-4 py-4 hover:bg-muted/40 transition-colors px-1 -mx-1'
+                    {...umamiTrackProps('project-click', {
+                      slug: latestProject.slug,
+                      location: 'hero-latest',
+                    })}>
                     <span className='flex-shrink-0 text-xs uppercase tracking-wider text-muted-foreground font-mono pt-0.5 w-20'>
                       Latest
                       <br />
@@ -204,7 +227,10 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 <div className='flex flex-col'>
                   <a
                     href='mailto:work@damiandemasi.com'
-                    className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'>
+                    className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'
+                    {...umamiTrackProps('contact-email-click', {
+                      location: 'hero',
+                    })}>
                     <Mail className='h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0' />
                     <span className='font-mono text-xs truncate'>
                       work@damiandemasi.com
@@ -219,7 +245,11 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                     href='https://www.linkedin.com/in/damian-demasi/'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'>
+                    className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'
+                    {...umamiTrackProps('social-click', {
+                      network: 'linkedin',
+                      location: 'hero',
+                    })}>
                     <LinkedinIcon className='h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0' />
                     <span className='font-mono text-xs truncate'>
                       linkedin.com/in/damian-demasi/
@@ -234,7 +264,11 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                     href='https://github.com/colo-codes'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'>
+                    className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'
+                    {...umamiTrackProps('social-click', {
+                      network: 'github',
+                      location: 'hero',
+                    })}>
                     <GithubIcon className='h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0' />
                     <span className='font-mono text-xs truncate'>
                       github.com/colo-codes

@@ -3,6 +3,7 @@ import { ExternalLink, GitFork } from 'lucide-react';
 import { type Project } from '@/lib/data/projects';
 import { TechBadge } from '@/components/shared/tech-badge';
 import { CTALink } from '@/components/shared/cta-link';
+import { umamiTrackProps } from '@/lib/analytics';
 
 interface ProjectCardProps {
   project: Project;
@@ -27,7 +28,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
               target='_blank'
               rel='noopener noreferrer'
               className='p-3 rounded-full bg-white text-black hover:bg-primary hover:text-primary-foreground transition-colors'
-              aria-label={`Visit ${project.title}`}>
+              aria-label={`Visit ${project.title}`}
+              {...umamiTrackProps('project-live-click', {
+                slug: project.slug,
+                location: 'card',
+              })}>
               <ExternalLink className='h-5 w-5' />
             </a>
           )}
@@ -37,7 +42,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
               target='_blank'
               rel='noopener noreferrer'
               className='p-3 rounded-full bg-white text-black hover:bg-primary hover:text-primary-foreground transition-colors'
-              aria-label={`View ${project.title} repository`}>
+              aria-label={`View ${project.title} repository`}
+              {...umamiTrackProps('project-repo-click', {
+                slug: project.slug,
+                location: 'card',
+              })}>
               <GitFork className='h-5 w-5' />
             </a>
           )}
@@ -47,7 +56,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
               target='_blank'
               rel='noopener noreferrer'
               className='p-3 rounded-full bg-white text-black hover:bg-primary hover:text-primary-foreground transition-colors'
-              aria-label={`View ${project.title} on GitHub`}>
+              aria-label={`View ${project.title} on GitHub`}
+              {...umamiTrackProps('project-github-click', {
+                slug: project.slug,
+                location: 'card',
+              })}>
               <GitFork className='h-5 w-5' />
             </a>
           )}
@@ -68,7 +81,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
       {/* Content */}
       <div className='flex-1 flex flex-col p-6'>
         <h3 className='font-serif headline text-2xl font-bold mb-2 group-hover:text-primary transition-colors'>
-          <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+          <Link
+            href={`/projects/${project.slug}`}
+            {...umamiTrackProps('project-click', {
+              slug: project.slug,
+              location: 'card-title',
+            })}>
+            {project.title}
+          </Link>
         </h3>
 
         <p className='text-muted-foreground mb-4 flex-1'>
@@ -89,7 +109,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         {/* Actions */}
         <div className='flex items-center gap-4 pt-4 border-t border-border'>
-          <CTALink href={`/projects/${project.slug}`}>View Case Study</CTALink>
+          <CTALink
+            href={`/projects/${project.slug}`}
+            trackEvent='project-click'
+            trackData={{ slug: project.slug, location: 'card-cta' }}>
+            View Case Study
+          </CTALink>
         </div>
       </div>
     </article>

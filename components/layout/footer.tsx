@@ -69,7 +69,12 @@ export function Footer() {
                   key={link.href}
                   href={link.href}
                   external
-                  className='text-white! hover:text-primary!'>
+                  className='text-white! hover:text-primary!'
+                  trackEvent='social-click'
+                  trackData={{
+                    network: link.label.toLowerCase(),
+                    location: 'footer',
+                  }}>
                   {link.label}
                 </CTALink>
               ))}
@@ -84,7 +89,9 @@ export function Footer() {
             <CTALink
               href='mailto:work@damiandemasi.com'
               external
-              className='text-white! hover:text-primary!'>
+              className='text-white! hover:text-primary!'
+              trackEvent='contact-email-click'
+              trackData={{ location: 'footer' }}>
               work@damiandemasi.com
             </CTALink>
             <div className='mt-4 flex items-baseline gap-2 text-sm text-white/85'>
