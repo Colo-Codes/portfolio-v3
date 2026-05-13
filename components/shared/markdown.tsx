@@ -9,6 +9,11 @@ import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import { CodeBlock } from '@/components/blog/code-block';
 import { umamiTrackProps } from '@/lib/analytics';
+import {
+  getVideoMimeType,
+  isVideoSource,
+  resolveMediaSrc,
+} from '@/lib/markdown/media';
 
 type MarkdownVariant = 'primary' | 'secondary';
 
@@ -18,20 +23,6 @@ interface MarkdownProps {
   basePath: string;
   variant?: MarkdownVariant;
 }
-
-const resolveImageSrc = (src: string, basePath: string) => {
-  if (!src) return '';
-
-  const isAbsoluteOrExternal =
-    src.startsWith('/') ||
-    src.startsWith('http://') ||
-    src.startsWith('https://') ||
-    src.startsWith('data:');
-  if (isAbsoluteOrExternal) return src;
-
-  const normalized = src.startsWith('./') ? src.slice(2) : src;
-  return `${basePath}/${normalized}`;
-};
 
 export function Markdown({
   body,
@@ -100,19 +91,43 @@ export function Markdown({
     },
     img({ src, alt }) {
       const raw = typeof src === 'string' ? src : '';
-      const resolved = resolveImageSrc(raw, basePath);
+      const resolved = resolveMediaSrc(raw, basePath);
       if (!resolved) return null;
-      const imageAlt = alt ?? '';
+      const mediaAlt = alt ?? '';
+
+      if (isVideoSource(raw)) {
+        const mimeType = getVideoMimeType(raw);
+
+        return (
+          <video
+            controls
+            playsInline
+            preload='metadata'
+            className='my-8 aspect-video w-full bg-muted object-contain'
+            aria-label={mediaAlt || 'Embedded video'}>
+            <source src={resolved} type={mimeType} />
+            <a
+              href={resolved}
+              className={
+                variant === 'secondary'
+                  ? 'text-secondary hover:underline'
+                  : 'text-cyan hover:underline'
+              }>
+              Download video
+            </a>
+          </video>
+        );
+      }
 
       return (
         <button
           type='button'
-          onClick={() => setExpandedImage({ src: resolved, alt: imageAlt })}
+          onClick={() => setExpandedImage({ src: resolved, alt: mediaAlt })}
           className='group my-8 block w-full cursor-pointer'
-          aria-label={`Expand image${imageAlt ? `: ${imageAlt}` : ''}`}>
+          aria-label={`Expand image${mediaAlt ? `: ${mediaAlt}` : ''}`}>
           <Image
             src={resolved}
-            alt={imageAlt}
+            alt={mediaAlt}
             width={1200}
             height={675}
             className='w-full h-auto transition-opacity group-hover:opacity-95'
