@@ -8,7 +8,7 @@ categories: ['AI', 'Claude Code', 'Agentic Development']
 techStack: ['Claude Code']
 repoUrl: 'https://github.com/Colo-Codes/ai-claude-code-toolchain'
 featured: true
-order: 1
+order: 2
 keyTakeaways:
   - '**Brownfield projects need workflow, not just generation.** The agent has to understand existing patterns, conventions, and constraints before its output becomes useful in real client work.'
   - '**Planning is where a lot of the value comes from.** Asking Claude to investigate the codebase and produce a plan first reduces the chance of plausible but incorrect code.'

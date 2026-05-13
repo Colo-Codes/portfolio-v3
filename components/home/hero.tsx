@@ -77,9 +77,10 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 developer workflows, and create AI agent systems, including a
                 custom{' '}
                 <CTALink
-                  href='/projects/claude-code-toolchain'
+                  href='/projects/build-your-own-agent'
                   className='text-lg text-primary hover:text-primary/80 transition-colors'>
-                  Claude Code toolchain
+                  Build Your Own Agent: Creating a Custom LLM Harness from
+                  Scratch
                 </CTALink>
                 .
               </motion.p>
@@ -90,16 +91,12 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className='flex flex-wrap items-center gap-x-8 gap-y-4 pt-2'>
-                <CTAButton
-                  href='#contact'
-                  trackEvent='hero-contact-click'>
+                <CTAButton href='#contact' trackEvent='hero-contact-click'>
                   Get in touch
                 </CTAButton>
 
                 <div className='flex items-center gap-6'>
-                  <CTALink
-                    href='/projects'
-                    trackEvent='hero-projects-click'>
+                  <CTALink href='/projects' trackEvent='hero-projects-click'>
                     View my projects
                   </CTALink>
                   <CTALink href='/blog' trackEvent='hero-blog-click'>

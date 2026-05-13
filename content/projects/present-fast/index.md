@@ -21,7 +21,7 @@ techStack:
   ]
 liveUrl: 'https://present.fast/'
 featured: true
-order: 2
+order: 3
 keyTakeaways:
   - 'Small workarounds can become real product ideas when they solve a problem other people recognise immediately.'
   - 'A focused MVP needs clear boundaries. Every extra feature adds design, testing, maintenance, and launch complexity.'
