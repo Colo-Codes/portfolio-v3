@@ -77,10 +77,9 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                 developer workflows, and create AI agent systems, including a
                 custom{' '}
                 <CTALink
-                  href='/projects/build-your-own-agent'
+                  href='/projects/claude-code-toolchain'
                   className='text-lg text-primary hover:text-primary/80 transition-colors'>
-                  Build Your Own Agent: Creating a Custom LLM Harness from
-                  Scratch
+                  Claude Code toolchain
                 </CTALink>
                 .
               </motion.p>
