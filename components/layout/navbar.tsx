@@ -5,15 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import { CommandPaletteTrigger } from '@/components/command-palette/command-palette-trigger';
+import { getHashSectionId, scrollToSection } from '@/lib/navigation';
+import { contactHref, navItems } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './theme-toggle';
-
-const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/#about', label: 'About' },
-];
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,30 +30,23 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  const isHashLink = (href: string) => href.startsWith('/#');
-
   const handleHashNavigation = (
     event: MouseEvent<HTMLAnchorElement>,
     href: string,
     closeMobileMenu = false,
   ) => {
-    if (!isHashLink(href) || pathname !== '/') return;
+    const sectionId = getHashSectionId(href);
+    if (!sectionId || pathname !== '/') return;
 
     event.preventDefault();
-    const sectionId = href.replace('/#', '');
-    const section = document.getElementById(sectionId);
 
     if (closeMobileMenu) {
       setIsMobileMenuOpen(false);
     }
 
-    if (!section) {
+    if (!scrollToSection(sectionId)) {
       window.location.hash = sectionId;
-      return;
     }
-
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.history.replaceState(null, '', `/#${sectionId}`);
   };
 
   return (
@@ -113,8 +102,8 @@ export function Navbar() {
               <div className='h-6 w-px bg-border mx-4' />
 
               <Link
-                href='/#contact'
-                onClick={event => handleHashNavigation(event, '/#contact')}
+                href={contactHref}
+                onClick={event => handleHashNavigation(event, contactHref)}
                 className='group inline-flex items-center px-4 py-2 text-base text-foreground hover:text-primary transition-colors'>
                 <span className='relative '>
                   Contact
@@ -122,13 +111,15 @@ export function Navbar() {
                 </span>
               </Link>
 
-              <div className='ml-4'>
+              <div className='ml-4 flex items-center gap-1'>
+                <CommandPaletteTrigger />
                 <ThemeToggle />
               </div>
             </div>
 
             {/* Mobile */}
             <div className='flex items-center gap-2 md:hidden'>
+              <CommandPaletteTrigger />
               <ThemeToggle />
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -151,7 +142,7 @@ export function Navbar() {
             className='fixed inset-0 z-40 bg-background md:hidden'>
             <nav className='container mx-auto px-6 pt-24 pb-12 h-full flex flex-col'>
               <div className='flex-1 flex flex-col justify-center gap-2'>
-                {[...navItems, { href: '/#contact', label: 'Contact' }].map(
+                {[...navItems, { href: contactHref, label: 'Contact' }].map(
                   (item, index) => (
                     <motion.div
                       key={item.href}

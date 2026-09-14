@@ -11,6 +11,7 @@ import { umamiTrackProps } from '@/lib/analytics';
 import { type Post } from '@/lib/data/posts';
 import { type Project } from '@/lib/data/projects';
 import { heroStats } from '@/lib/data/stats';
+import { contactEmail, socialLinks } from '@/lib/site';
 
 interface HeroProps {
   latestPost?: Post;
@@ -222,14 +223,14 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
 
                 <div className='flex flex-col'>
                   <a
-                    href='mailto:work@damiandemasi.com'
+                    href={`mailto:${contactEmail}`}
                     className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'
                     {...umamiTrackProps('contact-email-click', {
                       location: 'hero',
                     })}>
                     <Mail className='h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0' />
                     <span className='font-mono text-xs truncate'>
-                      work@damiandemasi.com
+                      {contactEmail}
                     </span>
                     <span
                       aria-hidden='true'
@@ -238,7 +239,7 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                     <ArrowUpRight className='h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0' />
                   </a>
                   <a
-                    href='https://www.linkedin.com/in/damian-demasi/'
+                    href={socialLinks.linkedin.href}
                     target='_blank'
                     rel='noopener noreferrer'
                     className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'
@@ -248,7 +249,7 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                     })}>
                     <LinkedinIcon className='h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0' />
                     <span className='font-mono text-xs truncate'>
-                      linkedin.com/in/damian-demasi/
+                      {socialLinks.linkedin.display}
                     </span>
                     <span
                       aria-hidden='true'
@@ -257,7 +258,7 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                     <ArrowUpRight className='h-3.5 w-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all flex-shrink-0' />
                   </a>
                   <a
-                    href='https://github.com/colo-codes'
+                    href={socialLinks.github.href}
                     target='_blank'
                     rel='noopener noreferrer'
                     className='group flex items-center gap-3 py-2 text-sm text-foreground hover:text-primary transition-colors'
@@ -267,7 +268,7 @@ export function Hero({ latestPost, latestProject }: HeroProps) {
                     })}>
                     <GithubIcon className='h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0' />
                     <span className='font-mono text-xs truncate'>
-                      github.com/colo-codes
+                      {socialLinks.github.display}
                     </span>
                     <span
                       aria-hidden='true'

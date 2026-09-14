@@ -1,19 +1,11 @@
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 import { CTALink } from '@/components/shared/cta-link';
+import { contactEmail, navItems, socialLinks } from '@/lib/site';
 
 const footerLinks = {
-  navigation: [
-    { href: '/', label: 'Home' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/projects', label: 'Projects' },
-    { href: '/#about', label: 'About' },
-  ],
-  social: [
-    { href: 'https://linkedin.com/in/damian-demasi', label: 'LinkedIn' },
-    { href: 'https://github.com/colo-codes', label: 'GitHub' },
-    { href: 'https://x.com/damiandemasi', label: 'X' },
-  ],
+  navigation: navItems,
+  social: Object.values(socialLinks),
 };
 
 export function Footer() {
@@ -87,12 +79,12 @@ export function Footer() {
               Get in touch
             </h3>
             <CTALink
-              href='mailto:work@damiandemasi.com'
+              href={`mailto:${contactEmail}`}
               external
               className='text-white! hover:text-primary!'
               trackEvent='contact-email-click'
               trackData={{ location: 'footer' }}>
-              work@damiandemasi.com
+              {contactEmail}
             </CTALink>
             <div className='mt-4 flex items-baseline gap-2 text-sm text-white/85'>
               <MapPin

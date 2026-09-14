@@ -10,6 +10,7 @@ A personal portfolio and writing site built with Next.js 16, React 19, Tailwind 
 - Markdown and frontmatter content stored in `content/`.
 - A content build script that mirrors Markdown and images into `public/` for static access and LLM crawlers.
 - Dark-mode-first theming with `next-themes`.
+- A site-wide command palette (`⌘K` / `Ctrl K`) for jumping to pages, case studies, posts, and contact links. See [docs/command-palette.md](docs/command-palette.md).
 - Framer Motion animations and reusable shared UI components.
 
 ## Tech Stack
@@ -55,6 +56,13 @@ Run the linter:
 pnpm lint
 ```
 
+Run the tests (Vitest, jsdom, and Testing Library):
+
+```bash
+pnpm test        # single run
+pnpm test:watch  # watch mode
+```
+
 ## Content Structure
 
 Content lives in `content/` and is read on the server through helpers in `lib/data/`.
@@ -83,9 +91,11 @@ pnpm build:content
 - `components/blog/` contains blog listing and post detail UI.
 - `components/projects/` contains project listing and case study UI.
 - `components/layout/` contains site-wide navigation, footer, and theme controls.
+- `components/command-palette/` contains the command palette, its command definitions, and tests.
 - `components/shared/` contains reusable UI, markdown rendering, CTAs, badges, and animation helpers.
 - `components/ui/` contains generated shadcn/ui primitives.
 - `lib/data/` contains server-only content loading helpers.
+- `lib/site.ts` holds the nav items, email address, and social links shared across the site.
 - `scripts/build-content.mjs` mirrors content assets and generates `public/llms.txt`.
 
 ## Umami Tracking
@@ -121,6 +131,8 @@ The site currently tracks these custom events:
 - `social-click`: social profile links. Includes `network` and `location`.
 - `outbound-link`: external links in Markdown articles and selected inline content. Includes `url` and `location`.
 - `contact-form-submit`: contact form submissions. Includes `result`, either `success` or `error`.
+
+Commands run from the command palette reuse `project-click`, `post-click`, `contact-email-click`, and `social-click` with `location: 'command-palette'`.
 
 Umami also records pageviews automatically once the script is loaded.
 
