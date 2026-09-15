@@ -8,6 +8,8 @@ afterEach(() => {
 
 // jsdom has no layout engine. cmdk observes the list size and scrolls the
 // highlighted item into view.
+
+/** No-op stand-in for `Element.scrollIntoView`, which jsdom doesn't implement. */
 Element.prototype.scrollIntoView = function scrollIntoView() {};
 
 globalThis.ResizeObserver ??= class ResizeObserver {

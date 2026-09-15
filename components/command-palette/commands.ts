@@ -91,6 +91,10 @@ interface BuildCommandsOptions {
   theme?: string;
 }
 
+/**
+ * Builds every palette command: navigation, case studies, blog posts,
+ * contact and social links, and the theme toggle.
+ */
 export function buildCommands({
   projects,
   posts,
@@ -185,14 +189,18 @@ export function buildCommands({
   ];
 }
 
-// Scores a command against the search query with cmdk's fuzzy matcher.
-// 0 hides the command; higher scores sort first.
+/**
+ * Scores a command against the search query with cmdk's fuzzy matcher,
+ * using its label, keywords and hint. 0 hides the command; higher scores
+ * sort first.
+ */
 export function filterCommand(command: PaletteCommand, search: string): number {
   const terms = [...(command.keywords ?? [])];
   if (command.hint) terms.push(command.hint);
   return defaultFilter(command.label, search, terms);
 }
 
+/** Whether an action opens a new browser tab (external web links, but not `mailto:`). */
 export function opensInNewTab(action: CommandAction): boolean {
   return action.type === 'external' && !action.href.startsWith('mailto:');
 }

@@ -8,6 +8,7 @@ const projects = [
 ];
 const posts = [{ slug: 'claude-code-hooks', title: 'Claude Code hooks' }];
 
+/** Counts commands per group id. */
 const countByGroup = (commands: ReturnType<typeof buildCommands>) =>
   commands.reduce<Record<string, number>>((counts, command) => {
     counts[command.group] = (counts[command.group] ?? 0) + 1;
@@ -47,6 +48,7 @@ describe('buildCommands', () => {
   });
 
   it('offers the opposite of the resolved theme, defaulting to dark', () => {
+    /** Returns the theme command built for the given resolved theme. */
     const themeCommand = (theme?: string) =>
       buildCommands({ projects, posts, theme }).find(
         c => c.id === 'preferences:theme',
@@ -60,6 +62,7 @@ describe('buildCommands', () => {
 
 describe('filterCommand', () => {
   const commands = buildCommands({ projects, posts });
+  /** Returns the command with the given id. */
   const byId = (id: string) => commands.find(c => c.id === id)!;
 
   it('matches labels case-insensitively', () => {
@@ -85,6 +88,7 @@ describe('opensInNewTab', () => {
 });
 
 describe('isPaletteShortcut', () => {
+  /** Builds a K keydown event with no modifiers, plus overrides. */
   const event = (overrides: Partial<KeyboardEvent>) =>
     ({ key: 'k', metaKey: false, ctrlKey: false, altKey: false, shiftKey: false, ...overrides }) as KeyboardEvent;
 

@@ -16,6 +16,7 @@ export function LinkedinIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
   )
 }
 
+/** X (formerly Twitter) logo. Decorative, so hidden from assistive technology. */
 export function XIcon({ className, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true" {...props}>

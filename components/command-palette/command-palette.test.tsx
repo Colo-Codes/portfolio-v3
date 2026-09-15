@@ -23,6 +23,7 @@ vi.mock('next-themes', () => ({
 const projects = [{ slug: 'agent-harness', title: 'Agent harness' }];
 const posts = [{ slug: 'claude-code-hooks', title: 'Claude Code hooks' }];
 
+/** Renders the provider with an outside button, the trigger and optional extra children. */
 function renderPalette(children?: ReactNode) {
   const user = userEvent.setup();
   render(
@@ -35,11 +36,15 @@ function renderPalette(children?: ReactNode) {
   return user;
 }
 
+/** Presses Ctrl+K. */
 const openWithShortcut = (user: UserEvent) =>
   user.keyboard('{Control>}k{/Control}');
 
+/** Returns the palette dialog, or null when it's closed. */
 const queryDialog = () => screen.queryByRole('dialog', { name: 'Command palette' });
+/** Returns the search input. */
 const getInput = () => screen.getByRole('combobox', { name: 'Search commands' });
+/** Returns the option cmdk has highlighted. */
 const getSelectedOption = () =>
   screen
     .getAllByRole('option')

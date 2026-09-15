@@ -51,6 +51,7 @@ const CommandPaletteContext = createContext<CommandPaletteContextValue | null>(
   null,
 );
 
+/** Returns the palette's open state and `open()`. Must be used inside `CommandPaletteProvider`. */
 export function useCommandPalette() {
   const context = useContext(CommandPaletteContext);
   if (!context) {
@@ -67,6 +68,10 @@ interface CommandPaletteProviderProps {
   children: ReactNode;
 }
 
+/**
+ * Renders the command palette dialog, registers the Cmd/Ctrl+K shortcut and
+ * shares the open state with its children (e.g. the navbar trigger).
+ */
 export function CommandPaletteProvider({
   projects,
   posts,
@@ -92,6 +97,7 @@ export function CommandPaletteProvider({
   );
 
   useEffect(() => {
+    /** Toggles the palette when the shortcut is pressed anywhere on the page. */
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!isPaletteShortcut(event)) return;
       event.preventDefault();
@@ -102,9 +108,11 @@ export function CommandPaletteProvider({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  /** Opens the palette. Exposed to consumers through context. */
   const open = useCallback(() => setIsOpen(true), []);
   const contextValue = useMemo(() => ({ isOpen, open }), [isOpen, open]);
 
+  /** Tracks the command, performs its action and closes the palette. */
   const runCommand = (command: PaletteCommand) => {
     if (command.track) trackEvent(command.track.event, command.track.data);
 
@@ -134,8 +142,10 @@ export function CommandPaletteProvider({
     setIsOpen(false);
   };
 
-  // Runs before Radix moves focus into the dialog, so this is still the element
-  // that had focus when the palette was opened.
+  /**
+   * Records the element that had focus when the palette opened. Runs before
+   * Radix moves focus into the dialog.
+   */
   const handleOpenAutoFocus = () => {
     restoreFocusRef.current =
       document.activeElement instanceof HTMLElement
@@ -143,8 +153,11 @@ export function CommandPaletteProvider({
         : null;
   };
 
-  // Radix's modal dialog only returns focus to a `DialogTrigger`, and this
-  // dialog is opened without one, so focus is restored here instead.
+  /**
+   * Moves focus back to the recorded element, or to the target home section.
+   * Radix's modal dialog only returns focus to a `DialogTrigger`, and this
+   * dialog is opened without one, so focus is restored here instead.
+   */
   const handleCloseAutoFocus = (event: Event) => {
     event.preventDefault();
 
@@ -165,6 +178,7 @@ export function CommandPaletteProvider({
     }
   };
 
+  /** cmdk filter: looks up the command by its id (the item value) and scores it. */
   const filter = (value: string, search: string) => {
     const command = commandsById.get(value);
     return command ? filterCommand(command, search) : 0;
@@ -248,6 +262,7 @@ interface PaletteItemProps {
   onSelect: (command: PaletteCommand) => void;
 }
 
+/** A single palette option: icon, label, optional hint and external-link marker. */
 function PaletteItem({ command, onSelect }: PaletteItemProps) {
   const Icon = command.icon;
   const isExternal = command.action.type === 'external';
@@ -279,7 +294,7 @@ function PaletteItem({ command, onSelect }: PaletteItemProps) {
   );
 }
 
-// Announces the number of matches while typing, since focus stays in the input.
+/** Announces the number of matches while typing, since focus stays in the input. */
 function ResultsAnnouncer() {
   const search = useCommandState(state => state.search);
   const count = useCommandState(state => state.filtered.count);

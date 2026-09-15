@@ -8,8 +8,10 @@ import { cn } from '@/lib/utils';
 import { useCommandPalette } from './command-palette';
 import { getShortcutLabel } from './shortcut';
 
+/** No-op store subscription: the platform never changes after load. */
 const subscribe = () => () => {};
 
+/** Navbar search button that opens the command palette and shows the shortcut hint. */
 export function CommandPaletteTrigger({ className }: { className?: string }) {
   const { isOpen, open } = useCommandPalette();
   // The platform is only known in the browser, so the hint is skipped during SSR.
@@ -19,6 +21,7 @@ export function CommandPaletteTrigger({ className }: { className?: string }) {
     () => null,
   );
 
+  /** Focuses the button, then opens the palette. */
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     // Safari doesn't focus buttons on click. Focus it so the dialog restores
     // focus here when it closes.
