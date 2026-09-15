@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 import { CTALink } from '@/components/shared/cta-link';
+import { SOCIAL_LINKS } from '@/lib/constants';
 
 const footerLinks = {
   navigation: [
@@ -9,11 +10,7 @@ const footerLinks = {
     { href: '/projects', label: 'Projects' },
     { href: '/#about', label: 'About' },
   ],
-  social: [
-    { href: 'https://linkedin.com/in/damian-demasi', label: 'LinkedIn' },
-    { href: 'https://github.com/colo-codes', label: 'GitHub' },
-    { href: 'https://x.com/damiandemasi', label: 'X' },
-  ],
+  social: SOCIAL_LINKS,
 };
 
 export function Footer() {

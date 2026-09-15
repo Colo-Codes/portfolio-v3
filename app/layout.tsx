@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, JetBrains_Mono } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
+import { CommandPaletteProvider } from '@/components/command-palette/command-palette';
+import { getAllPosts } from '@/lib/data/posts';
+import { getAllProjects } from '@/lib/data/projects';
 import './globals.css';
 import Script from 'next/script';
 
@@ -75,6 +78,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Only slugs and titles cross into the client bundle, not Markdown bodies.
+  const projects = getAllProjects().map(({ slug, title }) => ({ slug, title }));
+  const posts = getAllPosts().map(({ slug, title }) => ({ slug, title }));
+
   return (
     <html
       lang='en'
@@ -94,7 +101,9 @@ export default function RootLayout({
           defaultTheme='dark'
           enableSystem
           disableTransitionOnChange>
-          {children}
+          <CommandPaletteProvider projects={projects} posts={posts}>
+            {children}
+          </CommandPaletteProvider>
         </ThemeProvider>
       </body>
     </html>
