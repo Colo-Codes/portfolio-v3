@@ -16,6 +16,10 @@ afterEach(() => {
   push.mockReset();
 });
 
+/**
+ * Renders the provider with one case study, one blog post, a button outside
+ * the palette, and the navbar trigger. Returns a user-event instance.
+ */
 function renderPalette() {
   const user = userEvent.setup();
 
@@ -31,14 +35,23 @@ function renderPalette() {
   return { user };
 }
 
+/** Presses Cmd + K and waits until the search input has focus. */
 async function openWithShortcut(user: ReturnType<typeof userEvent.setup>) {
   await user.keyboard('{Meta>}k{/Meta}');
   await waitFor(() => expect(getSearchInput()).toHaveFocus());
 }
 
+/** Returns the palette dialog. Throws when the palette is closed. */
 const getDialog = () =>
   screen.getByRole('dialog', { name: 'Command palette' });
+
+/** Returns the palette search input. Throws when the palette is closed. */
 const getSearchInput = () => screen.getByRole('combobox');
+
+/**
+ * Returns the option that has `aria-selected="true"`. Returns undefined when
+ * no option is highlighted.
+ */
 const getHighlightedOption = () =>
   screen
     .getAllByRole('option')

@@ -1,3 +1,4 @@
+/** Returns true for a link to a home page section, such as `/#about`. */
 export const isHomeSectionHref = (href: string) => href.startsWith('/#');
 
 /**

@@ -45,6 +45,11 @@ const socialIcons: Record<string, PaletteCommand['icon']> = {
   GitHub: GithubIcon,
 };
 
+/**
+ * Returns every palette command in display order. The case study and blog
+ * post commands come from `projects` and `posts`. The social commands come
+ * from `SOCIAL_LINKS`.
+ */
 export function buildCommands({
   projects,
   posts,
@@ -134,13 +139,17 @@ export function buildCommands({
   ];
 }
 
-// cmdk passes only an item's value and keywords to the filter, and each
-// item's value is its id, so the label has to travel as the first keyword.
+/**
+ * Returns the command label followed by the command keywords. The cmdk
+ * library passes the filter only an item's value and keywords. Each item's
+ * value is its id, so the label must be the first keyword.
+ */
 export const getSearchKeywords = (command: PaletteCommand) => [
   command.label,
   ...(command.keywords ?? []).filter(Boolean),
 ];
 
+/** Lowercases text and removes accents, so a search for `about` matches `Abóut`. */
 const normalize = (text: string) =>
   text
     .normalize('NFD')

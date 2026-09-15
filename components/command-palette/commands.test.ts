@@ -6,12 +6,20 @@ const commands = buildCommands({
   posts: [{ slug: 'claude-code-hooks', title: 'Automating with hooks' }],
 });
 
+/**
+ * Returns the command with the given id. Throws when no command has that id,
+ * so a renamed id fails the test with a clear message.
+ */
 const findCommand = (id: string) => {
   const command = commands.find(item => item.id === id);
   if (!command) throw new Error(`Missing command ${id}`);
   return command;
 };
 
+/**
+ * Returns the `filterCommand` score for one command, using the same arguments
+ * that the cmdk library passes.
+ */
 const score = (id: string, search: string) => {
   const command = findCommand(id);
   return filterCommand(command.id, search, getSearchKeywords(command));

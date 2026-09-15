@@ -5,9 +5,15 @@ import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCommandPalette } from './command-palette';
 
+/** Returns true on macOS and iOS, where the shortcut hint shows ⌘ instead of Ctrl. */
 const isApplePlatform = () =>
   /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 
+/**
+ * Renders the navbar button that opens the command palette. Touch devices
+ * have no keyboard shortcut, so this button is their only way to open the
+ * palette.
+ */
 export function CommandPaletteTrigger() {
   const { open } = useCommandPalette();
   // The platform is unknown during server rendering, so the hint appears

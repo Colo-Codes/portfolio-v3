@@ -45,6 +45,10 @@ const CommandPaletteContext = createContext<CommandPaletteContextValue | null>(
   null,
 );
 
+/**
+ * Returns the `open` function for the command palette. Throws when the
+ * calling component is not inside `CommandPaletteProvider`.
+ */
 export function useCommandPalette() {
   const context = useContext(CommandPaletteContext);
   if (!context) {
@@ -55,6 +59,7 @@ export function useCommandPalette() {
   return context;
 }
 
+/** Returns true for Cmd + K or Ctrl + K pressed without Shift or Alt. */
 export const isPaletteShortcut = (event: KeyboardEvent) =>
   (event.metaKey || event.ctrlKey) &&
   !event.altKey &&
@@ -67,6 +72,11 @@ interface CommandPaletteProviderProps {
   children: ReactNode;
 }
 
+/**
+ * Renders `children` and the command palette dialog. The provider listens for
+ * Cmd + K and Ctrl + K on the whole document. Components inside the provider
+ * can open the palette with `useCommandPalette`.
+ */
 export function CommandPaletteProvider({
   projects,
   posts,
@@ -84,9 +94,13 @@ export function CommandPaletteProvider({
     [projects, posts],
   );
 
+  /**
+   * Records the focused element, clears the search, and opens the palette.
+   * Radix Dialog only returns focus to a `DialogTrigger`. The keyboard
+   * shortcut has no trigger, so `handleCloseAutoFocus` uses the recorded
+   * element instead.
+   */
   const openPalette = useCallback(() => {
-    // Radix Dialog only returns focus to a DialogTrigger. The keyboard
-    // shortcut has no trigger, so the palette records the focused element.
     previousFocusRef.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
@@ -96,6 +110,10 @@ export function CommandPaletteProvider({
   }, []);
 
   useEffect(() => {
+    /**
+     * Opens or closes the palette when Cmd + K or Ctrl + K is pressed. Key
+     * repeats and input method composition do not toggle the palette.
+     */
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!isPaletteShortcut(event) || event.repeat || event.isComposing) {
         return;
@@ -113,6 +131,11 @@ export function CommandPaletteProvider({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, openPalette]);
 
+  /**
+   * Receives open and close requests from Radix Dialog, such as Escape or a
+   * click on the overlay. Opening goes through `openPalette` so the focused
+   * element is recorded.
+   */
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
       openPalette();
@@ -121,6 +144,10 @@ export function CommandPaletteProvider({
     }
   };
 
+  /**
+   * Runs the selected command and closes the palette. An external link opens
+   * right away. A page link is stored, and `handleCloseAutoFocus` opens it.
+   */
   const runCommand = (command: PaletteCommand) => {
     const { action } = command;
 
@@ -141,6 +168,11 @@ export function CommandPaletteProvider({
     setIsOpen(false);
   };
 
+  /**
+   * Runs after the dialog finishes closing. Calling `preventDefault` stops
+   * Radix Dialog from moving focus. This handler then returns focus to the
+   * element recorded by `openPalette` and opens any stored page link.
+   */
   const handleCloseAutoFocus = (event: Event) => {
     event.preventDefault();
 
@@ -229,6 +261,10 @@ export function CommandPaletteProvider({
   );
 }
 
+/**
+ * Renders one command as a cmdk option. An external link also gets hidden
+ * text that tells screen reader users where the link opens.
+ */
 function PaletteItem({
   command,
   onSelect,
@@ -267,7 +303,10 @@ function PaletteItem({
   );
 }
 
-// cmdk does not announce how many results a search returns.
+/**
+ * Announces the number of search results to screen readers, because the cmdk
+ * library does not announce it.
+ */
 function ResultCountStatus() {
   const search = useCommandState(state => state.search);
   const count = useCommandState(state => state.filtered.count);
@@ -279,6 +318,7 @@ function ResultCountStatus() {
   );
 }
 
+/** Renders a key name in the hint bar at the bottom of the palette. */
 function Kbd({ children }: { children: ReactNode }) {
   return (
     <kbd className='rounded-sm border border-border bg-muted px-1.5 py-0.5 font-mono text-[0.7rem] leading-none text-foreground'>

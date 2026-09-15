@@ -7,14 +7,24 @@ afterEach(() => {
   cleanup();
 });
 
-// jsdom does not implement these browser APIs. cmdk calls them when it
-// measures the list and scrolls the highlighted item into view.
+/**
+ * Stands in for `ResizeObserver`, which jsdom does not implement. The cmdk
+ * library creates one to measure the height of the result list.
+ */
 class ResizeObserverStub {
+  /** Does nothing, because jsdom has no layout to observe. */
   observe() {}
+  /** Does nothing, because jsdom has no layout to observe. */
   unobserve() {}
+  /** Does nothing, because jsdom has no layout to observe. */
   disconnect() {}
 }
 
 globalThis.ResizeObserver ??=
   ResizeObserverStub as unknown as typeof ResizeObserver;
+
+/**
+ * Stands in for `Element.scrollIntoView`, which jsdom does not implement. The
+ * cmdk library calls it when the highlighted command changes.
+ */
 Element.prototype.scrollIntoView ??= function scrollIntoView() {};
