@@ -9,7 +9,10 @@ pnpm dev        # Start dev server (Next.js with Turbopack)
 pnpm build      # Production build
 pnpm lint       # ESLint
 pnpm start      # Start production server
+pnpm test       # Vitest + Testing Library (jsdom)
 ```
+
+**Command palette** (`components/command-palette/`, docs in `docs/command-palette.md`): mounted in `app/layout.tsx`. Commands are data built by `buildCommands()`; shared links live in `lib/site.ts`.
 
 Add shadcn components:
 

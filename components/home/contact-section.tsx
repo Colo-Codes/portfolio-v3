@@ -6,6 +6,7 @@ import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/shared/brand-icons';
 import { CTAButton } from '@/components/shared/cta-button';
 import { trackEvent, umamiTrackProps } from '@/lib/analytics';
+import { contactEmail as workEmail, socialLinks } from '@/lib/site';
 
 const encodeFormData = (data: Record<string, string>) => {
   return Object.keys(data)
@@ -114,20 +115,20 @@ export function ContactSection() {
             {/* Contact links */}
             <div className='space-y-1 pt-2 max-w-md'>
               <a
-                href='mailto:work@damiandemasi.com'
+                href={`mailto:${workEmail}`}
                 className='group flex items-center justify-between py-4 border-b border-background/20 hover:border-background/60 transition-colors'
                 {...umamiTrackProps('contact-email-click', {
                   location: 'contact-section',
                 })}>
                 <span className='flex items-center gap-3 text-base'>
                   <Mail className='h-4 w-4 opacity-60 group-hover:opacity-100 transition-opacity' />
-                  work@damiandemasi.com
+                  {workEmail}
                 </span>
                 <ArrowUpRight className='h-5 w-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all' />
               </a>
 
               <a
-                href='https://linkedin.com/in/damian-demasi'
+                href={socialLinks.linkedin.href}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='group flex items-center justify-between py-4 border-b border-background/20 hover:border-background/60 transition-colors'
@@ -137,13 +138,13 @@ export function ContactSection() {
                 })}>
                 <span className='flex items-center gap-3 text-base'>
                   <LinkedinIcon className='h-4 w-4 opacity-60 group-hover:opacity-100 transition-opacity' />
-                  LinkedIn
+                  {socialLinks.linkedin.label}
                 </span>
                 <ArrowUpRight className='h-5 w-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all' />
               </a>
 
               <a
-                href='https://github.com/colo-codes'
+                href={socialLinks.github.href}
                 target='_blank'
                 rel='noopener noreferrer'
                 className='group flex items-center justify-between py-4 border-b border-background/20 hover:border-background/60 transition-colors'
@@ -153,7 +154,7 @@ export function ContactSection() {
                 })}>
                 <span className='flex items-center gap-3 text-base'>
                   <GithubIcon className='h-4 w-4 opacity-60 group-hover:opacity-100 transition-opacity' />
-                  GitHub
+                  {socialLinks.github.label}
                 </span>
                 <ArrowUpRight className='h-5 w-5 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all' />
               </a>
