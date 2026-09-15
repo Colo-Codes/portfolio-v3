@@ -1,0 +1,4 @@
+# Project-wide AI Tools writing mode.
+version: 1
+output: normal
+activation: on-demand

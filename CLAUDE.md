@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev        # Start dev server (Next.js with Turbopack)
 pnpm build      # Production build
 pnpm lint       # ESLint
+pnpm test       # Vitest component and unit tests (*.test.ts, *.test.tsx)
 pnpm start      # Start production server
 ```
 
@@ -49,6 +50,7 @@ Next.js 16 App Router portfolio site. No backend.
 
 - `components/home/` — home page sections (Hero, FeaturedProjects, LatestPosts, etc.)
 - `components/layout/` — Navbar, Footer, ThemeToggle
+- `components/command-palette/`: the Cmd/Ctrl + K palette. It holds command definitions, the provider mounted in `app/layout.tsx`, and the navbar trigger. See `docs/command-palette.md`.
 - `components/blog/` — BlogList, PostCard, PostContent, CodeBlock
 - `components/projects/` — ProjectList, ProjectCard, ProjectContent
 - `components/shared/` — reusable animation/utility components (ScrollReveal, AnimatedText, SectionHeading, TechBadge)

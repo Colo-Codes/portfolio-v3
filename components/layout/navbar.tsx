@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { scrollToHomeSection } from '@/lib/hash-navigation';
+import { CommandPaletteTrigger } from '@/components/command-palette/command-palette-trigger';
 import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
@@ -34,30 +36,18 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  const isHashLink = (href: string) => href.startsWith('/#');
-
   const handleHashNavigation = (
     event: MouseEvent<HTMLAnchorElement>,
     href: string,
     closeMobileMenu = false,
   ) => {
-    if (!isHashLink(href) || pathname !== '/') return;
+    if (!scrollToHomeSection(href, pathname)) return;
 
     event.preventDefault();
-    const sectionId = href.replace('/#', '');
-    const section = document.getElementById(sectionId);
 
     if (closeMobileMenu) {
       setIsMobileMenuOpen(false);
     }
-
-    if (!section) {
-      window.location.hash = sectionId;
-      return;
-    }
-
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.history.replaceState(null, '', `/#${sectionId}`);
   };
 
   return (
@@ -122,13 +112,15 @@ export function Navbar() {
                 </span>
               </Link>
 
-              <div className='ml-4'>
+              <div className='ml-4 flex items-center gap-1'>
+                <CommandPaletteTrigger />
                 <ThemeToggle />
               </div>
             </div>
 
             {/* Mobile */}
             <div className='flex items-center gap-2 md:hidden'>
+              <CommandPaletteTrigger />
               <ThemeToggle />
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
